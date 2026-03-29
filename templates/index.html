@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel-AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="shield">⬡</span>
+      <h1>Sentinel<span class="accent">-AI</span></h1>
+    </div>
+    <p class="tagline">Secure API Guardian — powered by local LLM</p>
+  </header>
+
+  <main>
+
+    <!-- INPUT PANEL -->
+    <section class="card" id="input-panel">
+
+      <!-- Toggle: URL vs Code -->
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="btn-url" onclick="setMode('url')">
+          🌐 Scan URL
+        </button>
+        <button class="toggle-btn" id="btn-code" onclick="setMode('code')">
+          &lt;/&gt; Scan Code
+        </button>
+      </div>
+
+      <!-- URL input -->
+      <div id="url-input-group" class="input-group">
+        <label for="url-input">Enter a URL to scan for missing security headers</label>
+        <input type="text" id="url-input" placeholder="https://example.com" />
+      </div>
+
+      <!-- Code input -->
+      <div id="code-input-group" class="input-group hidden">
+        <label for="code-input">Paste a code snippet to scan for SQL injection patterns</label>
+        <textarea id="code-input" rows="8" placeholder="SELECT * FROM users WHERE id = '$input'"></textarea>
+      </div>
+
+      <button class="scan-btn" id="scan-btn" onclick="runScan()">
+        Run Security Scan
+      </button>
+    </section>
+
+    <!-- LOADER -->
+    <div id="loader" class="hidden">
+      <div class="spinner"></div>
+      <p>Scanning and generating AI report...</p>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <section class="card hidden" id="results-panel">
+
+      <!-- Raw findings -->
+      <div id="raw-results">
+        <h2>Raw Findings</h2>
+        <div id="findings-list"></div>
+      </div>
+
+      <!-- AI Report -->
+      <div id="ai-report">
+        <h2>🛡️ AI Security Audit Report</h2>
+        <div id="report-content"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
